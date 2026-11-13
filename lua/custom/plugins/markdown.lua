@@ -18,11 +18,13 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.keymap.set('n', '<leader>mp', '<cmd>MarkdownPreviewToggle<cr>', { buffer = ev.buf, desc = '[M]arkdown [P]review in browser' })
   end,
 })
--- the preview server is a prebuilt binary; fetch it the first time (and after the plugin updates)
-local mkdp_dir = vim.fn.stdpath 'data' .. '/site/pack/core/opt/markdown-preview.nvim'
-if vim.fn.isdirectory(mkdp_dir) == 1 and vim.fn.isdirectory(mkdp_dir .. '/app/bin') == 0 then
-  vim.cmd 'packadd markdown-preview.nvim'
-  vim.fn['mkdp#util#install']()
+-- the preview server runs on the system's node (its prebuilt binary download proved fragile): install its node
+-- packages the first time, in the background
+local mkdp_app = vim.fn.stdpath 'data' .. '/site/pack/core/opt/markdown-preview.nvim/app'
+if vim.fn.isdirectory(mkdp_app) == 1 and vim.fn.isdirectory(mkdp_app .. '/node_modules') == 0 and vim.fn.executable 'npm' == 1 then
+  vim.system({ 'npm', 'install', '--no-audit', '--no-fund', '--loglevel=error' }, { cwd = mkdp_app }, function(r)
+    vim.schedule(function() vim.notify('markdown-preview: npm install ' .. (r.code == 0 and 'done' or 'failed')) end)
+  end)
 end
 
 -- https://github.com/MeanderingProgrammer/render-markdown.nvim
