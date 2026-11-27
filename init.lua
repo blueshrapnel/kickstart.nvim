@@ -165,6 +165,18 @@ vim.opt.shiftwidth = 2
 vim.opt.expandtab = true -- convert tabs to spaces
 vim.opt.softtabstop = 2 -- makes backspace feel like it's deleteing tabs
 
+-- Markdown: wrap long lines on screen at word boundaries (not mid-word),
+-- with the continuation indented like the line it belongs to.
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'markdown',
+  group = vim.api.nvim_create_augroup('markdown-wrap', { clear = true }),
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+    vim.opt_local.breakindent = true
+  end,
+})
+
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
