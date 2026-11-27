@@ -182,6 +182,18 @@ do
   vim.o.shiftwidth = 2
   vim.o.softtabstop = 2
   vim.o.expandtab = true
+
+  -- Markdown: wrap long lines on screen at word boundaries (not mid-word),
+  -- with the continuation indented like the line it belongs to.
+  vim.api.nvim_create_autocmd('FileType', {
+    pattern = 'markdown',
+    group = vim.api.nvim_create_augroup('markdown-wrap', { clear = true }),
+    callback = function()
+      vim.opt_local.wrap = true
+      vim.opt_local.linebreak = true
+      vim.opt_local.breakindent = true
+    end,
+  })
   -- .tex files without \documentclass, \begin{...} etc. are LaTeX, not plain TeX.
   vim.g.tex_flavor = 'latex'
 end
