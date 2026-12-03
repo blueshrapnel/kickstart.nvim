@@ -59,11 +59,16 @@ vim.lsp.config('texlab', {
 -- with .ltex, .obsidian (a vault) or .git, so each vault and repository has its own list.
 vim.lsp.config('ltex', { settings = { ltex = { language = 'en-GB' } } })
 vim.pack.add { 'https://github.com/barreiroleo/ltex_extra.nvim' }
+-- Set up once per root: re-running setup on every attach (e.g. after a rename in neo-tree)
+-- schedules a reload for whatever buffer is current then, which may have no ltex client.
+local ltex_roots = {}
 vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(args)
     local client = vim.lsp.get_client_by_id(args.data.client_id)
     if not client or client.name ~= 'ltex' then return end
     local root = vim.fs.root(args.buf, { '.ltex', '.obsidian', '.git' }) or vim.fn.getcwd()
+    if ltex_roots[root] then return end
+    ltex_roots[root] = true
     require('ltex_extra').setup { load_langs = { 'en-GB' }, init_check = true, path = root .. '/.ltex' }
   end,
 })
