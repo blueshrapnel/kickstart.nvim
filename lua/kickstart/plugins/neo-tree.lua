@@ -10,6 +10,9 @@ vim.pack.add {
 vim.keymap.set('n', '\\', '<Cmd>Neotree reveal<CR>', { desc = 'NeoTree reveal', silent = true })
 
 require('neo-tree').setup {
+  -- T (trash): macOS's built-in /usr/bin/trash takes the "--" Neo-tree passes as a file name
+  -- and reports failure, so call it without. Other systems keep Neo-tree's default (gio trash).
+  trash = { command = vim.fn.has 'mac' == 1 and { 'trash' } or nil },
   filesystem = {
     window = {
       mappings = {
