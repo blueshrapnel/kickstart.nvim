@@ -192,6 +192,10 @@ do
       vim.opt_local.wrap = true
       vim.opt_local.linebreak = true
       vim.opt_local.breakindent = true
+      -- A paragraph is one long line here, so j and k move by screen line; with a count
+      -- (5j) they still move by real lines.
+      vim.keymap.set({ 'n', 'x' }, 'j', "v:count ? 'j' : 'gj'", { buffer = true, expr = true })
+      vim.keymap.set({ 'n', 'x' }, 'k', "v:count ? 'k' : 'gk'", { buffer = true, expr = true })
     end,
   })
   -- .tex files without \documentclass, \begin{...} etc. are LaTeX, not plain TeX.
