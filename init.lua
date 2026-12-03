@@ -777,6 +777,7 @@ do
     -- gopls = {},
     pyright = {}, -- Python: types, completion, go-to-definition
     ruff = {}, -- Python: linting, import sorting and formatting (see conform below)
+    markdown_oxide = {}, -- Markdown: follow [[wikilinks]] with gd, complete them after [[, backlinks with grr (Obsidian vaults)
     -- tsc = {},
     --
     -- Some languages (like rust) have entire language plugins that can be useful:
